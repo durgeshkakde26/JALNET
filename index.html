@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JALNET | Water Intelligence</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <div class="brand-symbol">J</div>
+        <div>
+          <strong>JALNET</strong>
+          <span>WATER INTELLIGENCE</span>
+        </div>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+
+      <button class="nav-item active" data-scroll="overview">
+        <span>▦</span> Overview
+      </button>
+      <button class="nav-item" data-scroll="map-section">
+        <span>◎</span> Live water map
+      </button>
+      <button class="nav-item" id="sidebarReport">
+        <span>＋</span> Report a problem
+      </button>
+      <button class="nav-item" data-scroll="reports-section">
+        <span>▤</span> Report history
+      </button>
+
+      <div class="sidebar-bottom">
+        <div class="status-indicator"></div>
+        <div>
+          <strong>Prototype environment</strong>
+          <span>Demonstration data</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">CIVIC WATER MONITORING</div>
+          <h1>Water intelligence dashboard</h1>
+          <p>Monitor local water conditions and report public issues.</p>
+        </div>
+
+        <button class="primary-btn" id="topReportBtn">
+          <span>＋</span> Report an issue
+        </button>
+      </header>
+
+      <section id="overview" class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>MONITORED ZONES</span>
+            <span class="stat-icon">◎</span>
+          </div>
+          <strong id="zoneCount">04</strong>
+          <small>Illustrative demonstration zones</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>WATER DEMAND</span>
+            <span class="stat-icon">↗</span>
+          </div>
+          <strong>315K</strong>
+          <small>Illustrative daily demand units</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>REPORTED ISSUES</span>
+            <span class="stat-icon">!</span>
+          </div>
+          <strong id="issueCount">01</strong>
+          <small>Reports in this browser demo</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>HIGH PRIORITY</span>
+            <span class="stat-icon">↑</span>
+          </div>
+          <strong id="highCount">02</strong>
+          <small>Illustrative high-demand zones</small>
+        </article>
+      </section>
+
+      <section class="map-section" id="map-section">
+
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">GEOGRAPHIC OVERVIEW</div>
+            <h2>Water monitoring map</h2>
+            <p>Explore zones, inspect markers and select a location.</p>
+          </div>
+
+          <div class="map-actions">
+            <button class="outline-btn" id="resetMap">↺ Reset view</button>
+            <button class="primary-btn small-btn" id="mapReportBtn">＋ Report</button>
+          </div>
+        </div>
+
+        <div class="map-layout">
+
+          <div class="map-card">
+            <div class="map-toolbar">
+              <div class="map-live">
+                <span class="live-dot"></span>
+                MAP EXPLORER
+              </div>
+
+              <div class="layer-controls">
+                <label>
+                  <input type="checkbox" id="demandToggle" checked>
+                  Demand zones
+                </label>
+                <label>
+                  <input type="checkbox" id="complaintToggle" checked>
+                  Complaints
+                </label>
+              </div>
+            </div>
+
+            <div id="map"></div>
+
+            <div class="map-footer">
+              <span><i class="legend-dot red"></i> High demand</span>
+              <span><i class="legend-dot orange"></i> Moderate demand</span>
+              <span><i class="legend-dot green"></i> Normal</span>
+              <span class="map-hint">Click map to select a report location</span>
+            </div>
+          </div>
+
+          <aside class="zone-panel">
+            <div class="panel-heading">
+              <div>
+                <div class="eyebrow">LOCAL OVERVIEW</div>
+                <h3>Monitoring zones</h3>
+              </div>
+              <span class="count-pill">04 ZONES</span>
+            </div>
+
+            <div id="zoneList" class="zone-list"></div>
+
+            <div class="map-note">
+              <strong>Data note</strong>
+              <p>Zone values and locations are illustrative demo data, not verified municipal measurements.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="reports-section" id="reports-section">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">CITIZEN FEEDBACK</div>
+            <h2>Recent reports</h2>
+            <p>Issues submitted from this browser demonstration.</p>
+          </div>
+          <span class="count-pill" id="reportTotal">01 REPORT</span>
+        </div>
+
+        <div class="reports-card">
+          <div class="table-header">
+            <span>REPORT DETAILS</span>
+            <span>LOCATION</span>
+            <span>STATUS</span>
+            <span>REPORT ID</span>
+          </div>
+          <div id="reportList"></div>
+        </div>
+      </section>
+
+      <footer>
+        <span>JALNET · Civic Water Intelligence</span>
+        <span>Prototype demonstration · Not connected to municipal systems</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- REPORT MODAL -->
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow">CITIZEN REPORTING</div>
+          <h2>Report a water problem</h2>
+          <p>Share the issue so it can be recorded in this demo.</p>
+        </div>
+        <button class="close-btn" id="closeModal" aria-label="Close">×</button>
+      </div>
+
+      <form id="reportForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="reporterName">Your name *</label>
+            <input id="reporterName" required maxlength="60" placeholder="Enter your name">
+          </div>
+
+          <div class="field">
+            <label for="reporterPhone">Contact number</label>
+            <input id="reporterPhone" inputmode="tel" maxlength="15" placeholder="Optional">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="issueType">Problem category *</label>
+          <select id="issueType" required>
+            <option value="">Select a problem</option>
+            <option>Water leakage</option>
+            <option>No water supply</option>
+            <option>Low water pressure</option>
+            <option>Contaminated water</option>
+            <option>Overflowing water</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="issueDescription">Describe the problem *</label>
+          <textarea id="issueDescription" required maxlength="500" rows="4"
+            placeholder="Describe what is happening and any useful details..."></textarea>
+        </div>
+
+        <div class="field">
+          <label>Problem location *</label>
+          <div class="location-picker">
+            <div class="location-text" id="locationText">
+              No location selected
+            </div>
+            <button type="button" class="outline-btn" id="chooseLocation">
+              Select on map
+            </button>
+          </div>
+          <small class="field-help">Click the map to select the exact demonstration location.</small>
+        </div>
+
+        <div class="field">
+          <label for="issuePhoto">Upload a photo</label>
+          <label class="upload-box" for="issuePhoto">
+            <span class="upload-icon">↑</span>
+            <strong>Choose an image</strong>
+            <span>JPG, PNG or WEBP · Maximum 1 MB</span>
+          </label>
+          <input type="file" id="issuePhoto" accept="image/*" hidden>
+          <div id="photoPreview" class="photo-preview"></div>
+        </div>
+
+        <div id="formError" class="form-error"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="outline-btn" id="cancelReport">Cancel</button>
+          <button type="submit" class="primary-btn" id="submitReport">
+            Submit report →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-backdrop" id="successModal">
+    <div class="success-card">
+      <div class="success-check">✓</div>
+      <div class="eyebrow">REPORT RECORDED</div>
+      <h2>Submission successful</h2>
+      <p>Your report has been saved in this browser demonstration.</p>
+      <div class="ticket-box">
+        <span>YOUR REPORT ID</span>
+        <strong id="successId">JAL-00000</strong>
+      </div>
+      <button class="primary-btn full-btn" id="successDone">Done</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
